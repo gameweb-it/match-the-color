@@ -44,7 +44,22 @@ colorPicker.addEventListener("input", () => {
 	checkButton.style.backgroundColor = pickedColor;
 });
 
+const checkLabel = checkButton.querySelector("h2");
+
+function restartGame() {
+	totalScore = 0;
+	round = 1;
+	roundsElement.innerHTML = "";
+	message.textContent = "";
+	totalScoreElement.textContent = totalScore;
+	checkLabel.textContent = "Check Match";
+}
+
 checkButton.addEventListener("click", () => {
+	if (round > 5) {
+		restartGame();
+		return;
+	}
 	const pickedColor = colorPicker.value.toUpperCase();
 	const targetRgb = hexToRgb(targetColor);
 	const pickedRgb = hexToRgb(pickedColor);
@@ -100,7 +115,7 @@ checkButton.addEventListener("click", () => {
 	round++;
 
 	if (round > 5) {
-		checkButton.disabled = true;
-		message.textContent = "Game over!";
+		message.textContent = "Game over! Final score: " + totalScore;
+		checkLabel.textContent = "Play Again";
 	}
 });

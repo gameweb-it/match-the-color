@@ -1,8 +1,58 @@
 {
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Match the Color",
-  "description": "Tap to match the colors and score points.",
-  "keywords": ["color", "match", "puzzle", "casual"],
+  "description": "Recreate a random color with the color picker and score up to 1000 points per round. A free five-round color challenge in your browser.",
+  "about": "Match the Color is a simple test of how well your eyes judge color. A random swatch appears on screen, and you have to recreate it as closely as you can with a color picker before pressing Check Match.\n\nEvery guess is scored by how close it is to the target, from 0 up to 1000 points for a perfect match, and the percentage match is shown for each round. After five rounds your total is revealed and you can play again with a fresh set of colors.\n\nIt is a relaxed, quick game for designers, artists and anyone curious about how sharp their color sense really is. Each round takes only a few seconds, so it fits nicely into a short break.",
+  "howToPlay": "Look at the colored box and open the color picker by clicking or tapping the color wheel. Choose the shade you think matches the box, then press Check Match to score up to 1000 points. The game lasts five rounds, and your total score is the sum of all of them.",
+  "controls": [
+    {
+      "input": "Click / Tap wheel",
+      "action": "Open the color picker"
+    },
+    {
+      "input": "Click / Tap Check Match",
+      "action": "Submit your color"
+    },
+    {
+      "input": "Click / Tap Play Again",
+      "action": "Start a new game after round 5"
+    }
+  ],
+  "tips": [
+    "Get the hue right first, then adjust brightness and saturation.",
+    "The Check Match button turns into your picked color, so compare it side by side with the target box.",
+    "Use the hex or RGB fields in the picker to fine-tune tiny differences.",
+    "Scores are based on RGB distance, so a slightly too dark or too light shade can still earn high points."
+  ],
+  "faq": [
+    {
+      "question": "Is Match the Color free to play?",
+      "answer": "Yes. It is completely free and runs in your browser with no download or sign-up."
+    },
+    {
+      "question": "Can I play on a phone or tablet?",
+      "answer": "Yes. Tapping the color wheel opens your device's own color picker, and the layout adapts to small screens."
+    },
+    {
+      "question": "How is my score calculated?",
+      "answer": "Each round compares your color to the target and gives up to 1000 points depending on how close they are. Your final score is the total over five rounds."
+    }
+  ],
   "category": "Casual",
+  "tags": [
+    "color",
+    "color matching",
+    "perception",
+    "design",
+    "casual"
+  ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer"
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.png",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ]
 }
