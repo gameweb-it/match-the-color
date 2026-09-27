@@ -2,6 +2,32 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Match the Color",
   "description": "Tap to match the colors and score points.",
+  "about": "Match the Color is a browser game where you memorize the displayed color, then adjust the picker to reproduce it. Press Check Match to see your score.\n\nStart a round in your browser and use the controls below to play.",
+  "howToPlay": "Memorize the displayed color, then adjust the picker to reproduce it. Press Check Match to see your score.",
+  "controls": [
+    {
+      "input": "Color picker",
+      "action": "Choose your matching color"
+    },
+    {
+      "input": "Check Match",
+      "action": "Submit your choice"
+    }
+  ],
+  "tips": [
+    "Use color picker to choose your matching color.",
+    "Try another round to practice the timing and strategy."
+  ],
+  "faq": [
+    {
+      "question": "How do I play Match the Color?",
+      "answer": "Memorize the displayed color, then adjust the picker to reproduce it. Press Check Match to see your score."
+    },
+    {
+      "question": "Can I play Match the Color in a browser?",
+      "answer": "Yes. Open the game page and play without installing an app."
+    }
+  ],
   "category": "Casual",
   "tags": [
     "color",
@@ -9,6 +35,9 @@
     "puzzle",
     "casual"
   ],
-  "author": "PewPlay",
-  "playMode": "SinglePlayer"
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.png",
+  "draft": true,
+  "author": "PewPlay"
 }
