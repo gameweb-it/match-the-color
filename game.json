@@ -1,8 +1,14 @@
 {
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Match the Color",
   "description": "Tap to match the colors and score points.",
-  "keywords": ["color", "match", "puzzle", "casual"],
   "category": "Casual",
+  "tags": [
+    "color",
+    "match",
+    "puzzle",
+    "casual"
+  ],
   "author": "PewPlay",
   "playMode": "SinglePlayer"
 }
