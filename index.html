@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" >
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Match the color</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match the Color</title>
   <link rel="stylesheet" href="./style.css">
 
 </head>
 <body>
 <!-- partial:index.partial.html -->
-<div class="project"">
+<div class="project">
 <div class="container">
 	<div class="text">
 		<h1>Match the Color!</h1>
-		<p>Try to memorize the color displayed. You gain points depending on how close you get to the displayed
-			color.
-			Perfect match gives you 1000 points! Good luck!</p>
+		<p>Pick the color shown in the box. You gain points depending on how close you get to the displayed color. A perfect match gives you 1000 points! Five rounds, good luck!</p>
 
 		<div class="scores">
 			<div id="message"></div>
@@ -28,8 +26,8 @@
 		<div class="seperator">
 			<div class="controls">
 				<div class="input-wrapper">
-					<input id="colorPicker" type="color">
-					<img src="https://yoolk.ninja/wp-content/uploads/2020/06/Apps-Color-Picker-1024x1024.png" />
+					<input id="colorPicker" type="color" aria-label="Pick a color">
+					<span class="picker-wheel" aria-hidden="true"></span>
 				</div>
 				<button id="checkButton">
 					<h2 style="mix-blend-mode: difference;">Check Match</h2>

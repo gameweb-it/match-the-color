@@ -21,7 +21,7 @@
 
 @keyframes bg-scrolling-reverse {
 	100% {
-		background-position: 50px 50px;
+		background-position: 50px 50px, 75px 75px;
 	}
 }
 
@@ -63,7 +63,10 @@ body {
 	transition: all 0.3s ease-in-out;
 
 	/* img size is 50x50 */
-	background: url("https://cdn.discordapp.com/attachments/1124065927718252584/1124065995762442250/indir.png") repeat 0 0;
+	background-color: #181818;
+	background-image: linear-gradient(45deg, #262626 25%, transparent 25%, transparent 75%, #262626 75%), linear-gradient(45deg, #262626 25%, transparent 25%, transparent 75%, #262626 75%);
+	background-size: 50px 50px;
+	background-position: 0 0, 25px 25px;
 	-webkit-animation: bg-scrolling-reverse 0.92s infinite;
 	/* Safari 4+ */
 	-moz-animation: bg-scrolling-reverse 0.92s infinite;
@@ -189,12 +192,15 @@ h2 {
 	cursor: cell;
 }
 
-.input-wrapper img {
+.input-wrapper .picker-wheel {
 	position: absolute;
 	top: 0;
 	left: 0;
 	width: 150px;
 	height: 150px;
+	border-radius: 50%;
+	background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0) 65%), conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+	box-shadow: 0 0 0 6px #2a2a2a;
 	pointer-events: none;
 }
 
@@ -279,6 +285,10 @@ h2 {
 	#checkButton h2 {
 		font-size: 35px;
 		margin: 0;
+	}
+
+	h2 {
+		font-size: 20px;
 	}
 	.scores {
 		height: 100px;
