@@ -6,7 +6,7 @@ Recreate a mystery swatch with a color square, rainbow bar and R/G/B sliders in 
 
 ## How to play
 
-Drag in the large square to set saturation and brightness, drag the rainbow bar to choose the hue, and use the R/G/B sliders for fine adjustments. Press Check match to score the round (up to 1000 points), read the channel feedback, then go to the next round. Five rounds make a game. In Memory mode the target hides after 4 seconds; tap the eye or press P to peek for 100 points.
+Drag in the large square to set saturation and brightness, drag the rainbow bar to choose the hue, and use the R/G/B sliders for fine adjustments. Press Check match to score the round (up to 1000 points), read the channel feedback, then go to the next round. Five rounds make a game. In Memory mode the target hides after 4 seconds; tap the eye or press P to peek for 100 points. The mode and round sit top-left, the score is big at the top centre, and the red button top-right is fullscreen (Esc leaves fullscreen without pausing).
 
 | Input | Action |
 |---|---|
@@ -16,7 +16,9 @@ Drag in the large square to set saturation and brightness, drag the rainbow bar 
 | Arrow keys, A / D | Nudge saturation, brightness and hue (Shift for bigger steps) |
 | Enter | Check match, then next round |
 | P / eye button | Peek at the hidden target in Memory mode (-100 points) |
-| Esc, M | Pause, mute |
+| Esc | Pause (leaves fullscreen first) |
+| Red button, top-right | Fullscreen on/off |
+| M | Sound on/off |
 
 ## Run it locally
 

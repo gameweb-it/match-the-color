@@ -101,15 +101,15 @@
   var phase = 'start'; /* start | pick | reveal | over | paused */
   var prevPhase = 'pick';
   var round = 1, score = 0, streak = 0, history = [];
-  var target = { r: 124, g: 92, b: 252 };
+  var target = { r: 31, g: 157, b: 143 };
   var mine = { h: 210, s: 0.55, v: 0.8 };
   var hidden = false, peeked = false, hideTimer = null, peekTimer = null, hideAt = 0, hideLeft = 0;
 
   var els = {};
-  ['play', 'start', 'overlay', 'stat-round', 'stat-score', 'stat-streak', 'sw-target', 'sw-mine',
+  ['play', 'start', 'overlay', 'hud-mode', 'hud-mode-name', 'scoreboard', 'stat-round', 'stat-score', 'stat-streak', 'sw-target', 'sw-mine',
    'hex-target', 'hex-mine', 'veil', 'veil-sub', 'result', 'result-points', 'result-grade',
    'describe', 'sv', 'sv-thumb', 'hue', 'hue-thumb', 'in-r', 'in-g', 'in-b', 'val-r', 'val-g', 'val-b',
-   'slots', 'log', 'btn-check', 'btn-peek', 'btn-pause', 'btn-sound', 'btn-play', 'record',
+   'slots', 'log', 'btn-check', 'btn-peek', 'btn-pause', 'btn-sound', 'btn-fullscreen', 'record',
    'ov-title', 'ov-name', 'ov-text', 'ov-rounds', 'ov-main', 'ov-menu'].forEach(function (id) { els[id] = $(id); });
 
   function myRgb() { return hsvToRgb(mine.h, mine.s, mine.v); }
@@ -130,7 +130,8 @@
     els['hue-thumb'].style.background = 'hsl(' + mine.h + ', 100%, 50%)';
     els['in-r'].value = rgb.r; els['in-g'].value = rgb.g; els['in-b'].value = rgb.b;
     els['val-r'].textContent = rgb.r; els['val-g'].textContent = rgb.g; els['val-b'].textContent = rgb.b;
-    els['stat-round'].textContent = round + ' / ' + ROUNDS;
+    els['hud-mode-name'].textContent = MODES[mode].label;
+    els['stat-round'].textContent = 'Round ' + round + ' / ' + ROUNDS;
     els['stat-score'].textContent = score;
     els['stat-streak'].textContent = streak;
     els['btn-peek'].classList.toggle('hidden', !(mode === 'memory' && hidden && phase === 'pick'));
@@ -182,6 +183,8 @@
     round = 1; score = 0; streak = 0; history = [];
     els.start.classList.add('hidden');
     els.play.classList.remove('hidden');
+    els['hud-mode'].classList.remove('hidden');
+    els.scoreboard.classList.remove('hidden');
     els.overlay.classList.add('hidden');
     startRound();
     beep(660, 0.12, 'triangle');
@@ -276,6 +279,8 @@
     clearTimeout(hideTimer); clearTimeout(peekTimer);
     els.overlay.classList.add('hidden');
     els.play.classList.add('hidden');
+    els['hud-mode'].classList.add('hidden');
+    els.scoreboard.classList.add('hidden');
     els.start.classList.remove('hidden');
     updateRecord();
   }
@@ -323,26 +328,46 @@
   });
   els['btn-peek'].addEventListener('click', peek);
   els['btn-pause'].addEventListener('click', pause);
-  els['btn-play'].addEventListener('click', startGame);
+  
   els['ov-main'].addEventListener('click', function () {
     if (phase === 'paused') resume();
     else startGame();
   });
   els['ov-menu'].addEventListener('click', toStart);
 
-  var segBtns = document.querySelectorAll('.pp-seg [data-mode]');
-  function syncSeg() {
-    segBtns.forEach(function (b) {
-      var on = b.getAttribute('data-mode') === mode;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  segBtns.forEach(function (b) {
+  /* one card per mode: the card button picks the mode and starts */
+  document.querySelectorAll('.mode-play').forEach(function (b) {
     b.addEventListener('click', function () {
-      mode = b.getAttribute('data-mode');
-      sSet('mode', mode); syncSeg(); beep(520, 0.07, 'triangle');
+      mode = b.getAttribute('data-play-mode');
+      sSet('mode', mode); startGame();
     });
+  });
+
+  /* fullscreen: red button inside the game, menu included.
+     iPhone Safari has no element fullscreen: the button stays hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  var btnFs = els['btn-fullscreen'];
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+      btnFs.blur();
+    } catch (err) { btnFs.classList.add('hidden'); }
   });
 
   function syncSound() {
@@ -359,6 +384,7 @@
     var k = e.key;
     if (k === 'm' || k === 'M') { els['btn-sound'].click(); return; }
     if (phase === 'start') { if (k === 'Enter') { e.preventDefault(); startGame(); } return; }
+    if (k === 'Escape' && fsElement()) return; /* Esc leaves fullscreen, no pause */
     if (k === 'Escape' || k === 'p' && phase === 'paused') {
       if (phase === 'paused') resume(); else pause();
       return;
@@ -388,7 +414,7 @@
     d.className = 'slot'; d.textContent = i + 1;
     els.slots.appendChild(d);
   }
-  syncSeg(); syncSound(); updateRecord(); render();
+  syncSound(); updateRecord(); render();
 
   /* hooks for screenshots/tests */
   window.MatchTheColor = {
@@ -412,8 +438,8 @@
         history = [
           { target: { r: 46, g: 190, b: 160 }, mine: { r: 52, g: 182, b: 166 }, points: 820, de: 3.6 },
           { target: { r: 238, g: 128, b: 44 }, mine: { r: 226, g: 140, b: 60 }, points: 890, de: 2.1 }];
-        target = { r: 124, g: 92, b: 252 };
-        mine = rgbToHsv(128, 97, 249);
+        target = { r: 38, g: 150, b: 190 };
+        mine = rgbToHsv(44, 158, 182);
         hidden = false; phase = 'pick';
         check();
       } else {
