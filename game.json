@@ -1,1 +1,88 @@
-{"$schema":"https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json","about":"A mystery color appears on the left. On the right is yours to mix: drag in the square to set how vivid and bright it is, slide along the rainbow bar for the hue, then fine-tune with the red, green and blue sliders until the two halves melt into one. Each of the five rounds scores up to 1000 points using perceptual color distance, so a shade that looks close scores close, and after every check you see both hex codes and exactly which channels were off.\n\nThree modes change the challenge. Gentle keeps the target beside yours and also describes it in words — hue family, light or dark, vivid or muted, strongest channel — which makes it friendly to colorblind players too. Classic is just your eyes. Memory shows the target for four seconds, then hides it: recreate it from memory for 1.5x points, with a peek that costs 100.\n\nClose matches build a streak, your best total per mode is saved, and a full summary shows every pair you mixed at the end.","author":"PewPlay","category":"Casual","controls":[{"action":"Set saturation and brightness","input":"Drag color square"},{"action":"Choose the hue","input":"Drag rainbow bar"},{"action":"Fine-tune each channel","input":"R / G / B sliders"},{"action":"Nudge saturation, brightness and hue (Shift for bigger steps)","input":"Arrow keys, A / D"},{"action":"Check match, then next round","input":"Enter"},{"action":"Peek at the hidden target in Memory mode (-100 points)","input":"P / eye button"},{"action":"Pause, mute","input":"Esc, M"}],"cover":"cover.png","description":"Recreate a mystery swatch with a color square, rainbow bar and R/G/B sliders in this free five-round color mixing game.","faq":[{"answer":"Yes. It is completely free and runs in your browser with no download or sign-up.","question":"Is Match the Color free to play?"},{"answer":"Each round measures the perceptual distance (Delta E in Lab space) between your color and the target and converts it to up to 1000 points. Memory mode multiplies points by 1.5, and peeking subtracts 100.","question":"How is my score calculated?"},{"answer":"Gentle mode describes the target in words — hue family, light or dark, vivid or muted, and its strongest and weakest channels — and the R/G/B sliders show exact numbers, so you can mix by description and feedback instead of by eye alone.","question":"Can colorblind players play?"},{"answer":"Yes. The square, rainbow bar and sliders are all touch-friendly and the layout adapts to portrait and landscape.","question":"Can I play on a phone or tablet?"}],"howToPlay":"Drag in the large square to set saturation and brightness, drag the rainbow bar to choose the hue, and use the R/G/B sliders for fine adjustments. Press Check match to score the round (up to 1000 points), read the channel feedback, then go to the next round. Five rounds make a game. In Memory mode the target hides after 4 seconds; tap the eye or press P to peek for 100 points.","orientation":"any","playMode":"SinglePlayer","screenshots":["screenshots/1.png","screenshots/2.png","screenshots/3.png"],"tags":["color","color matching","perception","memory","design","casual"],"tips":["Get the hue right first on the rainbow bar, then fix brightness, then vividness.","Compare the border between the two halves: it almost disappears when you are close.","Read the channel feedback after each round — it tells you exactly how much red, green or blue was missing.","In Memory mode, name the color in words while it shows: 'dark vivid teal' sticks better than a picture.","Scoring is perceptual, so matching how a color looks beats matching its numbers."],"title":"Match the Color"}
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "about": "A mystery color appears on the left of the paint desk. On the right is yours to mix: drag in the square to set how vivid and bright it is, slide along the rainbow bar for the hue, then fine-tune with the red, green and blue sliders until the two halves melt into one. Each of the five rounds scores up to 1000 points using perceptual color distance, so a shade that looks close scores close, and after every check you see both hex codes and exactly which channels were off.\n\nThree modes change the challenge. Gentle keeps the target beside yours and also describes it in words — hue family, light or dark, vivid or muted, strongest channel — which makes it friendly to colorblind players too. Classic is just your eyes. Memory shows the target for four seconds, then hides it: recreate it from memory for 1.5x points, with a peek that costs 100.\n\nClose matches build a streak, your best total per mode is saved, and a full summary shows every pair you mixed at the end.\n\nThe mode and round sit top-left, your score is big at the top centre, and the red button top-right switches fullscreen on and off — Esc leaves fullscreen without pausing.",
+  "author": "PewPlay",
+  "category": "Casual",
+  "controls": [
+    {
+      "action": "Set saturation and brightness",
+      "input": "Drag color square"
+    },
+    {
+      "action": "Choose the hue",
+      "input": "Drag rainbow bar"
+    },
+    {
+      "action": "Fine-tune each channel",
+      "input": "R / G / B sliders"
+    },
+    {
+      "action": "Nudge saturation, brightness and hue (Shift for bigger steps)",
+      "input": "Arrow keys, A / D"
+    },
+    {
+      "action": "Check match, then next round",
+      "input": "Enter"
+    },
+    {
+      "action": "Peek at the hidden target in Memory mode (-100 points)",
+      "input": "P / eye button"
+    },
+    {
+      "action": "Pause (Esc leaves fullscreen first)",
+      "input": "Esc"
+    },
+    {
+      "action": "Fullscreen on/off",
+      "input": "Red button, top-right"
+    },
+    {
+      "action": "Sound on/off",
+      "input": "M"
+    }
+  ],
+  "cover": "cover.png",
+  "description": "Recreate a mystery swatch with a color square, rainbow bar and R/G/B sliders in this free five-round color mixing game.",
+  "faq": [
+    {
+      "answer": "Yes. It is completely free and runs in your browser with no download or sign-up.",
+      "question": "Is Match the Color free to play?"
+    },
+    {
+      "answer": "Each round measures the perceptual distance (Delta E in Lab space) between your color and the target and converts it to up to 1000 points. Memory mode multiplies points by 1.5, and peeking subtracts 100.",
+      "question": "How is my score calculated?"
+    },
+    {
+      "answer": "Gentle mode describes the target in words — hue family, light or dark, vivid or muted, and its strongest and weakest channels — and the R/G/B sliders show exact numbers, so you can mix by description and feedback instead of by eye alone.",
+      "question": "Can colorblind players play?"
+    },
+    {
+      "answer": "Yes. The square, rainbow bar and sliders are all touch-friendly and the layout adapts to portrait and landscape.",
+      "question": "Can I play on a phone or tablet?"
+    }
+  ],
+  "howToPlay": "Drag in the large square to set saturation and brightness, drag the rainbow bar to choose the hue, and use the R/G/B sliders for fine adjustments. Press Check match to score the round (up to 1000 points), read the channel feedback, then go to the next round. Five rounds make a game. In Memory mode the target hides after 4 seconds; tap the eye or press P to peek for 100 points. The red button top-right is fullscreen; Esc pauses (or leaves fullscreen first).",
+  "orientation": "any",
+  "playMode": "SinglePlayer",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ],
+  "tags": [
+    "color",
+    "color matching",
+    "perception",
+    "memory",
+    "design",
+    "casual"
+  ],
+  "tips": [
+    "Get the hue right first on the rainbow bar, then fix brightness, then vividness.",
+    "Compare the border between the two halves: it almost disappears when you are close.",
+    "Read the channel feedback after each round — it tells you exactly how much red, green or blue was missing.",
+    "In Memory mode, name the color in words while it shows: 'dark vivid teal' sticks better than a picture.",
+    "Scoring is perceptual, so matching how a color looks beats matching its numbers."
+  ],
+  "title": "Match the Color"
+}
