@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
-  "about": "A mystery color appears on the left of the paint desk. On the right is yours to mix: drag in the square to set how vivid and bright it is, slide along the rainbow bar for the hue, then fine-tune with the red, green and blue sliders until the two halves melt into one. Each of the five rounds scores up to 1000 points using perceptual color distance, so a shade that looks close scores close, and after every check you see both hex codes and exactly which channels were off.\n\nThree modes change the challenge. Gentle keeps the target beside yours and also describes it in words — hue family, light or dark, vivid or muted, strongest channel — which makes it friendly to colorblind players too. Classic is just your eyes. Memory shows the target for four seconds, then hides it: recreate it from memory for 1.5x points, with a peek that costs 100.\n\nClose matches build a streak, your best total per mode is saved, and a full summary shows every pair you mixed at the end.\n\nThe mode and round sit top-left, your score is big at the top centre, and the red button top-right switches fullscreen on and off — Esc leaves fullscreen without pausing.",
+  "about": "A mystery color appears on the left of the paint desk. On the right is yours to mix: drag in the square to set how vivid and bright it is, slide along the rainbow bar for the hue, then fine-tune with the red, green and blue sliders until the two halves melt into one. Each of the five rounds scores up to 1000 points using perceptual color distance, so a shade that looks close scores close, and after every check you see both hex codes and exactly which channels were off.\n\nThree modes change the challenge. Gentle keeps the target beside yours and also describes it in words — hue family, light or dark, vivid or muted, strongest channel — which makes it friendly to colorblind players too. Classic is just your eyes. Memory shows the target for four seconds, then hides it: recreate it from memory for 1.5x points, with a peek that costs 100.\n\nClose matches build a streak, your best total per mode is saved, and a full summary shows every pair you mixed at the end.",
   "author": "PewPlay",
   "category": "Casual",
   "controls": [
@@ -42,8 +42,17 @@
     }
   ],
   "cover": "cover.png",
-  "description": "Recreate a mystery swatch with a color square, rainbow bar and R/G/B sliders in this free five-round color mixing game.",
+  "seoTitle": "Match the Color: Free Color Mixing Game Online",
+  "description": "Match the Color is a free online color mixing game: recreate a mystery swatch with a color square, hue bar and RGB sliders in five rounds.",
   "faq": [
+    {
+      "question": "How do you play Match the Color?",
+      "answer": "Look at the target on the left, then adjust the paint controls on the right until both halves look the same. Check your mix to see the score and hex codes."
+    },
+    {
+      "question": "How many rounds are in Match the Color?",
+      "answer": "Each game has five rounds. You can earn up to 1000 points in a round, and a summary at the end shows every pair you mixed."
+    },
     {
       "answer": "Yes. It is completely free and runs in your browser with no download or sign-up.",
       "question": "Is Match the Color free to play?"
@@ -61,7 +70,7 @@
       "question": "Can I play on a phone or tablet?"
     }
   ],
-  "howToPlay": "Drag in the large square to set saturation and brightness, drag the rainbow bar to choose the hue, and use the R/G/B sliders for fine adjustments. Press Check match to score the round (up to 1000 points), read the channel feedback, then go to the next round. Five rounds make a game. In Memory mode the target hides after 4 seconds; tap the eye or press P to peek for 100 points. The red button top-right is fullscreen; Esc pauses (or leaves fullscreen first).",
+  "howToPlay": "Match the Color is a mixing game where you try to recreate a mystery colour as closely as you can. Drag in the large square to set saturation and brightness, drag the rainbow bar to choose the hue, and use the R, G and B sliders for fine adjustments. Press Check match to score the round, read which channels were off, then continue to the next one.\n\nA game has five rounds, each worth up to 1000 points based on perceptual colour distance. Close matches build a streak, and your best total per mode is saved. Gentle also describes the target in words, Classic relies on your eyes, and Memory hides the target after 4 seconds for 1.5 times the points. Peeking in Memory costs 100 points.",
   "orientation": "any",
   "playMode": "SinglePlayer",
   "screenshots": [
